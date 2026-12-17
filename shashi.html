@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTS Computer Training Center - Bhitthi Bazar, Siwan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(49, 46, 129, 0.95) 0%, rgba(79, 70, 229, 0.9) 100%), url('https://placehold.co/1920x1080/1e1b4b/ffffff?text=CTS+Computer+Training+Center') center/cover;
+        }
+        .modal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Bar -->
+    <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4 sm:px-8 border-b border-indigo-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-6 flex-wrap justify-center">
+                <span class="flex items-center"><i class="fa-solid fa-location-dot mr-2 text-indigo-300"></i> Daroga Market, Bhitthi Bazar, Siwan (Bihar)</span>
+                <span class="flex items-center"><i class="fa-solid fa-phone mr-2 text-indigo-300"></i> +91 94712 68438, +91 99733 81966</span>
+                <span class="flex items-center"><i class="fa-solid fa-envelope mr-2 text-indigo-300"></i> info@ctscomputer.edu.in</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-indigo-300 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-indigo-300 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-indigo-300 transition"><i class="fa-brands fa-youtube"></i></a>
+                <div class="relative group inline-block text-left">
+                    <button onclick="toggleDropdown('loginDropdown')" class="bg-indigo-700 hover:bg-indigo-600 px-3 py-1 rounded text-xs font-semibold flex items-center space-x-1 transition">
+                        <span><i class="fa-solid fa-user-lock mr-1"></i> Portal Login</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div id="loginDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-xl py-2 z-50 border border-gray-100">
+                        <a href="#verifyModal" onclick="openModal('student')" class="block px-4 py-2 text-xs hover:bg-indigo-50 text-gray-700">Student Dashboard</a>
+                        <a href="#verifyModal" onclick="openModal('center')" class="block px-4 py-2 text-xs hover:bg-indigo-50 text-gray-700">Center Partner Login</a>
+                        <a href="#verifyModal" onclick="openModal('admin')" class="block px-4 py-2 text-xs hover:bg-indigo-50 text-gray-700">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold text-brand-900 tracking-tight block leading-tight">CTS COMPUTER</span>
+                    <span class="text-[10px] font-medium text-gray-500 uppercase tracking-widest">Training & Cyber Cafe Services</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-6 font-medium text-sm text-gray-700">
+                <a href="#home" class="text-brand-600 hover:text-brand-600 transition font-semibold">Home</a>
+                <a href="#productivity" class="hover:text-brand-600 transition"><i class="fa-solid fa-list-check mr-1"></i> Focus</a>
+                <a href="#courses" class="hover:text-brand-600 transition">Courses</a>
+                <a href="#services" class="hover:text-brand-600 transition">Citizen Services</a>
+                <a href="#quiz-section" class="hover:text-brand-600 transition flex items-center gap-1 text-indigo-600 font-semibold"><i class="fa-solid fa-gamepad text-xs"></i> Quiz Portal</a>
+                <a href="#verification" class="hover:text-brand-600 transition">Student Zone</a>
+                <a href="#about" class="hover:text-brand-600 transition">About Us</a>
+                <a href="#gallery" class="hover:text-brand-600 transition">Gallery</a>
+                <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+            </nav>
+
+            <!-- CTA / Admin Manager Button -->
+            <div class="hidden sm:flex items-center space-x-3">
+                <button onclick="openAdminPanel()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs px-4 py-2.5 rounded-lg shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-shield"></i> Admin Quiz Manager
+                </button>
+                <button onclick="openInquiryModal()" class="bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm px-5 py-2.5 rounded-lg shadow-md shadow-brand-600/30 transition transform hover:-translate-y-0.5">
+                    Apply Online
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-700 focus:outline-none p-2">
+                <i id="menuIcon" class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg">
+            <a href="#home" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Home</a>
+            <a href="#productivity" class="block text-brand-600 font-semibold hover:text-brand-700" onclick="toggleMobileMenu()"><i class="fa-solid fa-list-check mr-1"></i> TODO & Focus</a>
+            <a href="#courses" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Courses</a>
+            <a href="#services" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Citizen Services</a>
+            <a href="#quiz-section" class="block text-brand-600 font-bold hover:text-brand-700" onclick="toggleMobileMenu()"><i class="fa-solid fa-gamepad mr-1"></i> Quiz Portal</a>
+            <a href="#verification" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Student Zone</a>
+            <a href="#about" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">About Us</a>
+            <a href="#gallery" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Gallery</a>
+            <a href="#contact" class="block text-gray-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Contact</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <button onclick="openAdminPanel(); toggleMobileMenu();" class="w-full bg-purple-600 text-white py-2 rounded-lg font-medium shadow text-xs"><i class="fa-solid fa-user-shield mr-1"></i> Admin Quiz Manager</button>
+                <button onclick="openInquiryModal(); toggleMobileMenu();" class="w-full bg-brand-600 text-white py-2 rounded-lg font-medium shadow">Apply Online</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-6 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full">
+                    <i class="fa-solid fa-award text-yellow-400"></i> ISO 9001:2015 Certified Center
+                </span>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Empowering Students with Quality <span class="text-indigo-300">IT Education</span> & Digital Services
+                </h1>
+                <p class="text-gray-200 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                    Welcome to CTS Computer Training Center, Bhitthi Bazar, Siwan. Master in-demand professional IT courses and access instant government & cyber cafe digital services under one roof.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#courses" class="bg-white text-brand-900 hover:bg-gray-100 font-semibold px-8 py-3.5 rounded-xl shadow-lg text-center transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-book-open mr-2 text-brand-600"></i> Explore Courses
+                    </a>
+                    <a href="#quiz-section" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3.5 rounded-xl text-center shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-gamepad text-yellow-300"></i> IT Quiz Portal
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Stats Box -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 rounded-3xl shadow-2xl">
+                <h3 class="text-xl font-bold mb-6 text-white border-b border-white/10 pb-3 flex items-center justify-between">
+                    <span>Quick Inquiry & Admission</span>
+                    <i class="fa-solid fa-bolt text-yellow-400"></i>
+                </h3>
+                <form onsubmit="handleHeroSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-200 mb-1">Full Name</label>
+                        <input type="text" required placeholder="Enter your full name" class="w-full bg-white/20 border border-white/30 rounded-lg px-4 py-2.5 text-white placeholder-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-200 mb-1">Mobile Number</label>
+                        <input type="tel" required placeholder="10-digit mobile number" class="w-full bg-white/20 border border-white/30 rounded-lg px-4 py-2.5 text-white placeholder-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-200 mb-1">Select Course / Service</label>
+                        <select class="w-full bg-indigo-900/80 border border-white/30 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-white">
+                            <option value="ADCA">ADCA (Advanced Diploma in Computer Application)</option>
+                            <option value="DCA">DCA (Diploma in Computer Application)</option>
+                            <option value="DTP">DTP (Desktop Publishing)</option>
+                            <option value="CFA">Financial Accounting (Tally Prime)</option>
+                            <option value="SERVICES">Citizen Services (Caste/Income/PAN etc.)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3 rounded-lg shadow-md transition">
+                        Submit Inquiry Now
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-brand-900/60 backdrop-blur-md border border-indigo-700/50 rounded-2xl p-6 sm:p-8 text-center">
+                <div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 mb-1">5,000+</div>
+                    <div class="text-xs sm:text-sm text-indigo-200 font-medium">Students Trained</div>
+                </div>
+                <div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 mb-1">100%</div>
+                    <div class="text-xs sm:text-sm text-indigo-200 font-medium">Job & Skill Oriented</div>
+                </div>
+                <div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 mb-1">10+</div>
+                    <div class="text-xs sm:text-sm text-indigo-200 font-medium">Years of Trust</div>
+                </div>
+                <div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 mb-1">20+</div>
+                    <div class="text-xs sm:text-sm text-indigo-200 font-medium">Digital Services</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Productivity Section -->
+    <section id="productivity" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
+                <div>
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Your workspace</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Plan, then focus.</h2>
+                </div>
+                <p class="text-sm text-gray-600">A little progress, one session at a time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                <section aria-labelledby="todoHeading" class="border border-gray-200 rounded-xl bg-gray-50 p-5 sm:p-7">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 id="todoHeading" class="text-xl font-bold text-gray-900">Task list</h3>
+                            <p id="todoCount" class="text-sm text-gray-500 mt-1">0 tasks</p>
+                        </div>
+                        <i class="fa-solid fa-list-check text-2xl text-brand-600" aria-hidden="true"></i>
+                    </div>
+                    <form onsubmit="addTodoTask(event)" class="flex gap-2">
+                        <label for="todoInput" class="sr-only">New task</label>
+                        <input id="todoInput" type="text" maxlength="120" required autocomplete="off" placeholder="What needs doing?" class="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" aria-label="Add task" class="shrink-0 w-12 rounded-lg bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    <p id="todoStorageStatus" class="sr-only" role="status"></p>
+                    <ul id="todoList" class="mt-4 space-y-2" aria-label="Your tasks"></ul>
+                    <p id="todoEmptyState" class="py-8 text-center text-sm text-gray-500">Your list is clear. Add a task to get started.</p>
+                </section>
+
+                <section aria-labelledby="pomodoroHeading" class="border border-gray-200 rounded-xl bg-gray-900 text-white p-5 sm:p-7 flex flex-col items-center justify-center text-center">
+                    <div class="w-full flex items-center justify-between gap-3">
+                        <h3 id="pomodoroHeading" class="text-xl font-bold">Pomodoro timer</h3>
+                        <span id="pomodoroMode" class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-yellow-300">Focus</span>
+                    </div>
+                    <p id="pomodoroSessions" class="mt-6 text-sm text-gray-300">Focus sessions: 0 / 4</p>
+                    <div id="pomodoroDisplay" role="timer" aria-live="off" class="my-2 text-6xl sm:text-7xl font-extrabold tabular-nums tracking-normal">25:00</div>
+                    <p id="pomodoroStatus" role="status" aria-live="polite" class="min-h-6 text-sm text-gray-300">Ready when you are.</p>
+                    <div class="w-full max-w-sm h-1.5 rounded-full bg-white/15 overflow-hidden mt-5" aria-hidden="true">
+                        <div id="pomodoroProgress" class="h-full rounded-full bg-yellow-400 transition-[width] duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6">
+                        <button id="pomodoroStart" type="button" onclick="togglePomodoro()" class="min-w-28 rounded-lg bg-yellow-400 px-5 py-3 font-bold text-gray-900 hover:bg-yellow-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 transition">
+                            <i class="fa-solid fa-play mr-2" aria-hidden="true"></i>Start
+                        </button>
+                        <button type="button" onclick="resetPomodoro()" aria-label="Reset current timer" title="Reset current timer" class="h-12 w-12 rounded-lg border border-white/20 text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white transition">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-100">Professional Education</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">Our Popular Computer Courses</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">Industry-standard curriculum designed to make you 100% job-ready with practical computer training.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-indigo-900 to-brand-600 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-yellow-400 text-gray-900 text-xs font-bold px-2.5 py-1 rounded-full">Most Popular</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Diploma Course</span>
+                                <h3 class="text-2xl font-bold mt-1">ADCA</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">Advanced Diploma in Computer Application</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 12 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: 10th/12th</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Covers Windows OS, MS Office, Tally Prime with GST, C/C++, HTML/CSS, Internet, Photoshop & Typing.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('ADCA')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-blue-900 to-indigo-700 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Foundation</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Diploma Course</span>
+                                <h3 class="text-2xl font-bold mt-1">DCA</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">Diploma in Computer Application</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 6 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: 10th Pass</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Essential computer concepts, Windows, Word, Excel, PowerPoint, Internet browsing, and basic hardware knowledge.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('DCA')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-indigo-800 to-purple-800 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-yellow-400 text-gray-900 text-xs font-bold px-2.5 py-1 rounded-full">Professional</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Financial Accounting</span>
+                                <h3 class="text-2xl font-bold mt-1">CFA / Tally</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">Financial Accounting with Tally Prime & GST</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 3-6 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: 12th / Commerce</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Manual Accounting, Tally Prime, GST filing, TDS, Payroll, Inventory Management, and Banking reports.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('CFA')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-gray-900 to-indigo-900 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Design</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Publishing Course</span>
+                                <h3 class="text-2xl font-bold mt-1">DTP</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">Desktop Publishing (Graphics & Flex)</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 6 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: 10th Pass</span>
+                            </div>
+                            <p class="text-sm text-gray-600">CorelDRAW, Adobe Photoshop, PageMaker, banner design, visiting card design, and photo editing.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('DTP')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-brand-700 to-blue-600 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-indigo-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Skill Based</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Speed Training</span>
+                                <h3 class="text-2xl font-bold mt-1">Computer Typing</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">English & Hindi (Kruti Dev / Mangal) Typing</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 3 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: Open to All</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Specialized touch typing training with high WPM speed building for government job exams (SSC, Civil Court, etc.).</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('Computer Typing')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-gray-100 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 bg-gradient-to-tr from-purple-900 to-indigo-900 p-6 flex flex-col justify-between text-white relative">
+                            <span class="absolute top-4 right-4 bg-yellow-400 text-gray-900 text-xs font-bold px-2.5 py-1 rounded-full">Advance</span>
+                            <div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-200">Programming & Web</span>
+                                <h3 class="text-2xl font-bold mt-1">DCCT & Web</h3>
+                            </div>
+                            <p class="text-xs text-indigo-100">Diploma in Computer Coding & Technologies</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-100 pb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-brand-600"></i> Duration: 12 Months</span>
+                                <span><i class="fa-solid fa-graduation-cap mr-1 text-brand-600"></i> Eligibility: 12th Pass</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Python programming, C/C++, HTML5, CSS3, JavaScript, Database Management, and Project Development.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openCourseModal('DCCT & Web')" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-semibold py-2.5 rounded-xl transition text-sm border border-brand-200">
+                            Enroll Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Digital & Citizen Services Section -->
+    <section id="services" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-indigo-600 font-bold text-xs uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">Digital Cyber Cafe</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">Online Citizen & Government Services</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">Fast, reliable, and authorized digital documentation and online utility services at Bhitthi Bazar, Siwan.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Caste, Income & Residence</h3>
+                    <p class="text-xs text-gray-500">Government RTPS certificates applied & printed.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">PAN Card Services</h3>
+                    <p class="text-xs text-gray-500">New PAN card & corrections via NSDL/UTI.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Electricity Bill Payment</h3>
+                    <p class="text-xs text-gray-500">Instant North/South Bihar power bill payment.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-train"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Railway & Air Tickets</h3>
+                    <p class="text-xs text-gray-500">IRCTC authorized train & flight ticket booking.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Motor Insurance</h3>
+                    <p class="text-xs text-gray-500">Bike, Car & Commercial vehicle insurance.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Marriage & Visiting Cards</h3>
+                    <p class="text-xs text-gray-500">Custom wedding cards, flex & visiting cards.</p>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Passport & Visa Forms</h3>
+                    <p class="text-xs text-gray-500">Online passport applications and document setup.</p>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="bg-gray-50 hover:bg-brand-50 border border-gray-200/80 hover:border-brand-300 p-6 rounded-2xl transition text-center group">
+                    <div class="w-14 h-14 bg-indigo-100 group-hover:bg-brand-600 text-indigo-700 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base mb-1">Online Job Forms</h3>
+                    <p class="text-xs text-gray-500">SSC, UPSC, Banking & Bihar State exam forms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz & Championship Section -->
+    <section id="quiz-section" class="py-20 bg-gradient-to-b from-gray-900 via-indigo-950 to-gray-900 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-yellow-400 font-bold text-xs uppercase tracking-widest bg-yellow-400/10 px-4 py-1.5 rounded-full border border-yellow-400/20">
+                    <i class="fa-solid fa-trophy mr-1 text-yellow-400"></i> CTS IT Skill & Knowledge Championship
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-4 tracking-tight">Interactive Quiz & Scholarship Portal</h2>
+                <p class="text-gray-300 mt-3 text-base sm:text-lg">
+                    Participate in our monthly computer technology quiz contest, test your IT aptitude, check your registration status, or play our live practice mock test right now!
+                </p>
+            </div>
+
+            <!-- Quiz Sub-Navigation Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchQuizTab('register')" id="qTabRegister" class="px-6 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i> Quiz Registration
+                </button>
+                <button onclick="switchQuizTab('live')" id="qTabLive" class="px-6 py-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition flex items-center gap-2 border border-gray-700">
+                    <i class="fa-solid fa-laptop-code"></i> Play Live Mock Quiz
+                </button>
+                <button onclick="switchQuizTab('status')" id="qTabStatus" class="px-6 py-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition flex items-center gap-2 border border-gray-700">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Check Status
+                </button>
+                <button onclick="switchQuizTab('updates')" id="qTabUpdates" class="px-6 py-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition flex items-center gap-2 border border-gray-700">
+                    <i class="fa-solid fa-bullhorn"></i> Latest Updates
+                </button>
+            </div>
+
+            <!-- TAB 1: Quiz Registration Form -->
+            <div id="quizTabRegisterContent" class="bg-gray-800/90 border border-indigo-500/30 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-md max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold mb-2 flex items-center"><i class="fa-solid fa-user-pen text-yellow-400 mr-3"></i> Quiz Championship Registration</h3>
+                <p class="text-gray-300 text-sm mb-6">Register for our upcoming offline/online scholarship quiz competition at Bhitthi Bazar center.</p>
+                
+                <form onsubmit="handleQuizRegSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-indigo-200 mb-1">Full Name</label>
+                            <input type="text" required placeholder="Enter your name" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-indigo-200 mb-1">Mobile Number</label>
+                            <input type="tel" required placeholder="10-digit mobile number" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-indigo-200 mb-1">Email Address</label>
+                            <input type="email" required placeholder="your.email@gmail.com" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-indigo-200 mb-1">Education Level</label>
+                            <select class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                <option>10th Pass / Appearing</option>
+                                <option>12th Pass / Intermediate</option>
+                                <option>Graduate / College Student</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3.5 rounded-xl shadow-lg transition">
+                        Submit Quiz Registration
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 2: Live Interactive Quiz Game -->
+            <div id="quizTabLiveContent" class="hidden bg-gray-800/90 border border-indigo-500/30 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-md max-w-3xl mx-auto">
+                <div id="quizStartScreen" class="text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-yellow-400/20 text-yellow-400 rounded-3xl flex items-center justify-center text-4xl mx-auto border border-yellow-400/30">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold">CTS Monthly IT Aptitude Challenge</h3>
+                    <p class="text-gray-300 text-sm sm:text-base max-w-lg mx-auto">
+                        Test your knowledge in computer fundamentals, internet, MS Office, and basic programming. Get instant scores and rank!
+                    </p>
+                    <button onclick="startQuizGame()" class="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-extrabold px-8 py-4 rounded-2xl shadow-xl transition transform hover:scale-105 text-base">
+                        <i class="fa-solid fa-play mr-2"></i> Start Quiz Now
+                    </button>
+                </div>
+
+                <!-- Quiz Question Box (Hidden initially) -->
+                <div id="quizGameScreen" class="hidden space-y-6">
+                    <div class="flex justify-between items-center text-xs sm:text-sm text-indigo-300 border-b border-gray-700 pb-3">
+                        <span id="quizQuestionCount">Question 1 of 5</span>
+                        <span id="quizScoreTracker" class="bg-yellow-400/20 text-yellow-300 px-3 py-1 rounded-full font-bold">Score: 0</span>
+                    </div>
+                    <div class="text-lg sm:text-xl font-bold text-white pt-2" id="quizQuestionText">
+                        Loading question...
+                    </div>
+                    <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <!-- Options generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen (Hidden initially) -->
+                <div id="quizResultScreen" class="hidden text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-3xl flex items-center justify-center text-4xl mx-auto border border-green-500/30">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Quiz Completed Successfully!</h3>
+                    <div class="text-xl text-yellow-300 font-extrabold" id="finalQuizScoreText">Your Score: 4 / 5</div>
+                    <div class="flex justify-center gap-4 pt-2">
+                        <button onclick="openReviewModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> View Detailed Answers
+                        </button>
+                        <button onclick="resetQuizGame()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-xl shadow transition">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Check Quiz Status -->
+            <div id="quizTabStatusContent" class="hidden bg-gray-800/90 border border-indigo-500/30 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-md max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold mb-2 flex items-center"><i class="fa-solid fa-magnifying-glass-chart text-yellow-400 mr-3"></i> Check Quiz Application Status</h3>
+                <p class="text-gray-300 text-sm mb-6">Enter your Quiz Registration ID or Mobile Number to check your admit card and slot details.</p>
+                
+                <form onsubmit="handleQuizStatusCheck(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-indigo-200 mb-1">Registration ID or Mobile Number</label>
+                        <input type="text" id="quizStatusQuery" required placeholder="e.g. CTS-QUIZ-2026-9812" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3.5 rounded-xl shadow-lg transition">
+                        Check Status Now
+                    </button>
+                </form>
+
+                <div id="quizStatusResult" class="hidden mt-6 p-5 bg-gray-900 border border-gray-700 rounded-2xl text-sm space-y-2">
+                    <div class="text-green-400 font-bold flex items-center"><i class="fa-solid fa-circle-check mr-2"></i> Registration Verified Active</div>
+                    <div><span class="text-gray-400">Participant Name:</span> <span class="text-white font-semibold">Amit Kumar</span></div>
+                    <div><span class="text-gray-400">Quiz Batch Slot:</span> <span class="text-white font-semibold">Sunday, 11:00 AM (CTS Lab, Bhitthi Bazar)</span></div>
+                    <div><span class="text-gray-400">Status:</span> <span class="text-yellow-300 font-semibold">Admit Card Issued</span></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Latest Quiz Updates -->
+            <div id="quizTabUpdatesContent" class="hidden bg-gray-800/90 border border-indigo-500/30 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-md max-w-3xl mx-auto space-y-4">
+                <h3 class="text-2xl font-bold mb-4 flex items-center"><i class="fa-solid fa-bullhorn text-yellow-400 mr-3"></i> Latest Quiz & Scholarship Notices</h3>
+                
+                <div class="bg-gray-900 border border-gray-700 p-4 rounded-xl flex items-start space-x-4">
+                    <div class="bg-yellow-400/20 text-yellow-400 p-3 rounded-lg font-bold text-center flex-shrink-0">
+                        <span class="block text-xs uppercase">Mar</span>
+                        <span class="text-lg">30</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Siwan District IT Scholarship Quiz 2026</h4>
+                        <p class="text-xs text-gray-300 mt-1">Free scholarship test for top 50 rank holders with up to 100% tuition fee waiver in ADCA & DCA courses.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-gray-700 p-4 rounded-xl flex items-start space-x-4">
+                    <div class="bg-indigo-600/30 text-indigo-300 p-3 rounded-lg font-bold text-center flex-shrink-0">
+                        <span class="block text-xs uppercase">Apr</span>
+                        <span class="text-lg">15</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">Weekly Typing & Computer Speed Challenge</h4>
+                        <p class="text-xs text-gray-300 mt-1">Participate in our Saturday speed typing test at Bhitthi Bazar center and win cash prizes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Zone & Verification Portal -->
+    <section id="verification" class="py-20 bg-gray-900 text-white relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-yellow-400 font-bold text-xs uppercase tracking-widest bg-yellow-400/10 px-3 py-1 rounded-full border border-yellow-400/20">Student Zone</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">Interactive Verification Portal</h2>
+                <p class="text-gray-300 mt-2 text-sm sm:text-base">Verify student certificates, mark sheets, and admission status instantly using registration or roll number.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center mb-8 border-b border-gray-800">
+                <button onclick="switchTab('regAdm')" id="tabRegAdm" class="px-6 py-3 font-semibold text-sm border-b-2 border-yellow-400 text-yellow-400 transition">Registration for Admission</button>
+                <button onclick="switchTab('cert')" id="tabCert" class="px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-gray-400 hover:text-white transition">Certificate Verification</button>
+                <button onclick="switchTab('mark')" id="tabMark" class="px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-gray-400 hover:text-white transition">Mark Sheet Verification</button>
+                <button onclick="switchTab('adm')" id="tabAdm" class="px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-gray-400 hover:text-white transition">Admission Status</button>
+            </div>
+
+            <!-- Verification Box -->
+            <div class="bg-gray-800/80 border border-gray-700 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-md">
+                
+                <!-- Dynamic Content Container -->
+                <div id="studentZoneContainer">
+                    <form onsubmit="handleAdmissionRegistration(event)" class="space-y-6">
+                        <div class="text-lg font-bold text-yellow-400 mb-2"><i class="fa-solid fa-user-graduate mr-2"></i> New Student Admission Registration Form</div>
+                        <p class="text-xs text-gray-300 mb-4">Secure your seat for the upcoming computer training batch at CTS Computer Training Center, Bhitthi Bazar, Siwan.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name</label>
+                                <input type="text" required placeholder="Enter student's full name" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Mobile Number</label>
+                                <input type="tel" required placeholder="10-digit mobile number" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Select Preferred Course</label>
+                                <select class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option>ADCA (Advanced Diploma - 12 Months)</option>
+                                    <option>DCA (Diploma - 6 Months)</option>
+                                    <option>CFA (Financial Accounting / Tally)</option>
+                                    <option>DTP (Desktop Publishing & Graphics)</option>
+                                    <option>Computer Typing (Hindi/English)</option>
+                                    <option>DCCT & Web Development</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Educational Qualification</label>
+                                <input type="text" required placeholder="e.g. 10th Pass, 12th, Graduate" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3.5 rounded-xl transition shadow-lg">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Submit Admission Registration
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Verification Lookup Form -->
+                <div id="verifyLookupWrapper" class="hidden">
+                    <form id="verifyForm" onsubmit="handleVerification(event)" class="space-y-6">
+                        <div id="verifyInputLabel" class="text-sm font-medium text-gray-300">Enter Certificate ID (e.g. CTS/2026/1042):</div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="verifyQuery" required placeholder="Type ID or Roll Number here..." class="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-5 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                            <button type="submit" class="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold px-8 py-3.5 rounded-xl transition shadow-lg">
+                                <i class="fa-solid fa-magnifying-glass mr-2"></i> Verify Now
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Box -->
+                    <div id="verifyResult" class="hidden mt-8 p-6 bg-gray-900/90 border border-gray-700 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
+                            <span class="text-green-400 font-bold flex items-center"><i class="fa-solid fa-circle-check mr-2"></i> Verification Successful</span>
+                            <span class="text-xs text-gray-400" id="resultDate">Date: 2026</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div><span class="text-gray-400">Student Name:</span> <span id="resName" class="font-semibold text-white">Rahul Kumar</span></div>
+                            <div><span class="text-gray-400">Course Name:</span> <span id="resCourse" class="font-semibold text-white">ADCA (12 Months)</span></div>
+                            <div><span class="text-gray-400">Enrollment ID:</span> <span id="resId" class="font-semibold text-white">CTS/2026/1042</span></div>
+                            <div><span class="text-gray-400">Grade / Status:</span> <span class="font-semibold text-green-400">Grade A (Passed)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-100">About CTS Computer</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Your Trusted Partner for IT Education & Digital Literacy in Siwan</h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    CTS Computer Training Center located at Daroga Market, Bhitthi Bazar, Siwan has been at the forefront of imparting quality computer literacy and vocational IT training. Our mission is to bridge the digital divide in rural and semi-urban Bihar by equipping youth with globally recognized IT skills.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold flex-shrink-0 mt-1"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Expert Instructors</h4>
+                            <p class="text-xs text-gray-500">Experienced computer faculty.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold flex-shrink-0 mt-1"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Practical Labs</h4>
+                            <p class="text-xs text-gray-500">High-speed computers & internet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chairman Card -->
+            <div class="bg-gradient-to-br from-brand-900 to-indigo-900 text-white p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 text-white/5 text-9xl font-extrabold"><i class="fa-solid fa-quote-right"></i></div>
+                <div class="relative z-10 space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-full bg-yellow-400 text-gray-900 font-bold text-2xl flex items-center justify-center shadow-lg">
+                            MD
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Director's Message</h3>
+                            <p class="text-xs text-indigo-200">CTS Computer Training Center, Bhitthi Bazar</p>
+                        </div>
+                    </div>
+                    <p class="text-indigo-100 text-sm italic leading-relaxed pt-3 border-t border-indigo-700">
+                        "In today's digital era, computer proficiency is no longer optional; it is essential. At CTS Computer, our goal is to provide affordable, high-standard technical education to every student in Siwan, opening doors to limitless career opportunities."
+                    </p>
+                    <div class="pt-4 font-semibold text-yellow-400 text-sm">
+                        - Management Team, CTS Computer
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-100">Photo Gallery</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">Campus & Lab Glimpses</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">Take a peek inside our modern computer lab, smart classrooms, and student activities at Bhitthi Bazar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/4f46e5/ffffff?text=Computer+Lab+1" alt="Lab 1" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/312e81/ffffff?text=Smart+Classroom" alt="Classroom" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/6366f1/ffffff?text=Student+Batch" alt="Students" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/1e1b4b/ffffff?text=Practical+Exam" alt="Exam" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/4338ca/ffffff?text=Certificate+Distribution" alt="Certificate" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition group">
+                    <img src="https://placehold.co/600x400/3730a3/ffffff?text=Cyber+Cafe+Desk" alt="Cyber Cafe" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-100">Get In Touch</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Visit Our Center or Send an Inquiry</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Have questions about our computer courses or online citizen services? Drop by our center at Daroga Market or contact us anytime.</p>
+
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-base">Center Address</h4>
+                            <p class="text-sm text-gray-600">Daroga Market, Bhitthi Bazar, Siwan, Bihar - 841226</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-base">Phone Number</h4>
+                            <p class="text-sm text-gray-600">+91 94712 68438, +91 99733 81966</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-base">Email Address</h4>
+                            <p class="text-sm text-gray-600">info@ctscomputer.edu.in</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-gray-50 border border-gray-200/80 p-8 rounded-3xl shadow-sm">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
+                <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Your Name</label>
+                        <input type="text" required placeholder="Enter your full name" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="Mobile number" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Message / Inquiry</label>
+                        <textarea rows="4" required placeholder="Write your message here..." class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <span class="text-lg font-extrabold tracking-tight">CTS COMPUTER</span>
+                </div>
+                <p class="text-gray-400 text-xs leading-relaxed">
+                    Premier Computer Training Center & Online Cyber Cafe Services at Daroga Market, Bhitthi Bazar, Siwan (Bihar). Empowering youth with IT skills.
+                </p>
+                <div class="flex space-x-3 pt-2">
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 transition"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 transition"><i class="fa-brands fa-youtube text-xs"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-yellow-400 mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-gray-300">
+                    <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">Popular Courses</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Citizen Services</a></li>
+                    <li><a href="#verification" class="hover:text-white transition">Student Verification</a></li>
+                    <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-yellow-400 mb-4">Our Courses</h4>
+                <ul class="space-y-2 text-xs text-gray-300">
+                    <li><a href="#courses" class="hover:text-white transition">ADCA (Advanced Diploma)</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">DCA (Diploma in Computer)</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">CFA (Tally Prime & GST)</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">DTP (Graphics & Design)</a></li>
+                    <li><a href="#courses" class="hover:text-white transition">Computer Typing (Hindi/English)</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-yellow-400 mb-4">Contact Info</h4>
+                <ul class="space-y-3 text-xs text-gray-300">
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-location-dot text-yellow-400 mt-0.5"></i>
+                        <span>Daroga Market, Bhitthi Bazar, Siwan, Bihar - 841226</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-solid fa-phone text-yellow-400"></i>
+                        <span>+91 94712 68438, +91 99733 81966</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-solid fa-envelope text-yellow-400"></i>
+                        <span>info@ctscomputer.edu.in</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+            &copy; 2026 CTS Computer Training Center, Bhitthi Bazar, Siwan. All Rights Reserved. ISO 9001:2015 Certified.
+        </div>
+    </footer>
+
+    <!-- Custom Modal / Dialog Box -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModalBox()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent" class="space-y-4">
+                <!-- Dynamic Content inserted via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toggle Dropdown
+        function toggleDropdown(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('button')) {
+                const dropdowns = document.querySelectorAll('#loginDropdown');
+                dropdowns.forEach(d => d.classList.add('hidden'));
+            }
+        });
+
+        // Quiz Tabs Switcher
+        function switchQuizTab(tab) {
+            const liveContent = document.getElementById('quizTabLiveContent');
+            const regContent = document.getElementById('quizTabRegisterContent');
+            const statusContent = document.getElementById('quizTabStatusContent');
+            const updatesContent = document.getElementById('quizTabUpdatesContent');
+
+            const btnLive = document.getElementById('qTabLive');
+            const btnReg = document.getElementById('qTabRegister');
+            const btnStatus = document.getElementById('qTabStatus');
+            const btnUpdates = document.getElementById('qTabUpdates');
+
+            liveContent.classList.add('hidden');
+            regContent.classList.add('hidden');
+            statusContent.classList.add('hidden');
+            updatesContent.classList.add('hidden');
+
+            const inactiveClass = "px-6 py-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition flex items-center gap-2 border border-gray-700";
+            const activeClass = "px-6 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 shadow-lg transition flex items-center gap-2";
+
+            btnLive.className = inactiveClass;
+            btnReg.className = inactiveClass;
+            btnStatus.className = inactiveClass;
+            btnUpdates.className = inactiveClass;
+
+            if (tab === 'register') {
+                regContent.classList.remove('hidden');
+                btnReg.className = activeClass;
+            } else if (tab === 'live') {
+                liveContent.classList.remove('hidden');
+                btnLive.className = activeClass;
+            } else if (tab === 'status') {
+                statusContent.classList.remove('hidden');
+                btnStatus.className = activeClass;
+            } else if (tab === 'updates') {
+                updatesContent.classList.remove('hidden');
+                btnUpdates.className = activeClass;
+            }
+        }
+
+        // Interactive Quiz Game Engine
+        let quizQuestions = [
+            {
+                question: "What does CPU stand for in computer systems?",
+                options: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Central Processor Utility"],
+                answer: 1,
+                explanation: "CPU stands for Central Processing Unit, known as the brain of the computer."
+            },
+            {
+                question: "Which of the following is an operating system?",
+                options: ["Microsoft Word", "Google Chrome", "Microsoft Windows", "Adobe Photoshop"],
+                answer: 2,
+                explanation: "Microsoft Windows is a widely used operating system."
+            },
+            {
+                question: "Which shortcut key is used for 'Copy' in Windows?",
+                options: ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + P"],
+                answer: 1,
+                explanation: "Ctrl + C copies the selected items to the clipboard."
+            },
+            {
+                question: "Which financial accounting software is taught at CTS Computer?",
+                options: ["Tally Prime", "MS Excel", "Notepad", "CorelDRAW"],
+                answer: 0,
+                explanation: "Tally Prime with GST is standard professional software for financial accounting."
+            },
+            {
+                question: "Where is CTS Computer Training Center located?",
+                options: ["Patna Main Road", "Daroga Market, Bhitthi Bazar, Siwan", "Delhi Gate", "Muzaffarpur Chowk"],
+                answer: 1,
+                explanation: "CTS Computer is located at Daroga Market, Bhitthi Bazar, Siwan, Bihar."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+        let userAnswersHistory = [];
+
+        function startQuizGame() {
+            currentQuestionIndex = 0;
+            userScore = 0;
+            userAnswersHistory = [];
+            document.getElementById('quizStartScreen').classList.add('hidden');
+            document.getElementById('quizResultScreen').classList.add('hidden');
+            document.getElementById('quizGameScreen').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            document.getElementById('quizQuestionCount').innerText = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quizScoreTracker').innerText = `Score: ${userScore}`;
+            document.getElementById('quizQuestionText').innerText = q.question;
+
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "bg-gray-900 hover:bg-indigo-900 border border-gray-700 text-left p-4 rounded-xl text-sm font-medium transition text-white shadow";
+                btn.innerHTML = `<span class="text-yellow-400 font-bold mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}`;
+                btn.onclick = () => selectQuizAnswer(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(selectedIdx) {
+            const q = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) {
+                userScore += 1;
+            }
+
+            userAnswersHistory.push({
+                question: q.question,
+                options: q.options,
+                selected: selectedIdx,
+                correct: q.answer,
+                explanation: q.explanation
+            });
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quizGameScreen').classList.add('hidden');
+            document.getElementById('quizResultScreen').classList.remove('hidden');
+            document.getElementById('finalQuizScoreText').innerText = `Your Score: ${userScore} / ${quizQuestions.length}`;
+        }
+
+        function resetQuizGame() {
+            document.getElementById('quizResultScreen').classList.add('hidden');
+            document.getElementById('quizStartScreen').classList.remove('hidden');
+        }
+
+        function openReviewModal() {
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('modalContent');
+            
+            let html = `<h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-square-poll-vertical text-brand-600 mr-2"></i> Detailed Answer Review</h3>`;
+            html += `<p class="text-xs text-gray-500 mb-4">Review your responses and correct explanations.</p><div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">`;
+
+            userAnswersHistory.forEach((item, index) => {
+                const isCorrect = item.selected === item.correct;
+                html += `
+                    <div class="p-4 rounded-xl border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} space-y-1">
+                        <div class="font-bold text-xs text-gray-700">Q${index + 1}: ${item.question}</div>
+                        <div class="text-xs text-gray-600">Your Answer: <span class="font-semibold ${isCorrect ? 'text-green-600' : 'text-red-600'}">${item.options[item.selected]} (${isCorrect ? 'Correct' : 'Incorrect'})</span></div>
+                        ${!isCorrect ? `<div class="text-xs text-green-700">Correct Answer: <span class="font-semibold">${item.options[item.correct]}</span></div>` : ''}
+                        <div class="text-[11px] text-gray-500 italic pt-1 border-t border-gray-200 mt-2">Explanation: ${item.explanation}</div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            content.innerHTML = html;
+            modal.classList.remove('hidden');
+        }
+
+        function openAdminPanel() {
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('modalContent');
+            
+            let html = `
+                <h3 class="text-xl font-bold text-gray-900 mb-1"><i class="fa-solid fa-user-shield text-purple-600 mr-2"></i> Admin Quiz Manager</h3>
+                <p class="text-xs text-gray-500 mb-4">Manage and add live quiz questions for students.</p>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+                        <h4 class="font-bold text-xs uppercase tracking-wide text-indigo-900">Add New Question</h4>
+                        <input type="text" id="adminQText" placeholder="Enter Question Statement" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="adminOpt0" placeholder="Option A" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="adminOpt1" placeholder="Option B" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="adminOpt2" placeholder="Option C" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="adminOpt3" placeholder="Option D" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                        </div>
+                        <div class="flex gap-2">
+                            <select id="adminCorrectIdx" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs flex-1">
+                                <option value="0">Correct: Option A</option>
+                                <option value="1">Correct: Option B</option>
+                                <option value="2">Correct: Option C</option>
+                                <option value="3">Correct: Option D</option>
+                            </select>
+                            <input type="text" id="adminExpl" placeholder="Short Explanation" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs flex-1">
+                        </div>
+                        <button onclick="addNewAdminQuestion()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-lg text-xs shadow transition">Add to Active Quiz Bank</button>
+                    </div>
+                    <div class="text-xs text-gray-600">Total active questions in quiz database: <strong id="adminTotalQ">${quizQuestions.length}</strong></div>
+                </div>
+            `;
+            content.innerHTML = html;
+            modal.classList.remove('hidden');
+        }
+
+        function addNewAdminQuestion() {
+            const qText = document.getElementById('adminQText').value;
+            const o0 = document.getElementById('adminOpt0').value;
+            const o1 = document.getElementById('adminOpt1').value;
+            const o2 = document.getElementById('adminOpt2').value;
+            const o3 = document.getElementById('adminOpt3').value;
+            const correct = parseInt(document.getElementById('adminCorrectIdx').value);
+            const expl = document.getElementById('adminExpl').value;
+
+            if (!qText || !o0 || !o1 || !o2 || !o3) {
+                alert("Please fill in the question and all four options.");
+                return;
+            }
+
+            quizQuestions.push({
+                question: qText,
+                options: [o0, o1, o2, o3],
+                answer: correct,
+                explanation: expl || "Verified question added via Admin Manager."
+            });
+
+            document.getElementById('adminTotalQ').innerText = quizQuestions.length;
+            alert("New question successfully added to the live quiz bank!");
+            closeModalBox();
+        }
+
+        function handleQuizRegSubmit(e) {
+            e.preventDefault();
+            showSuccessMessage("Quiz registration successful! Your Registration ID is CTS-QUIZ-2026-8842. Please visit our Bhitthi Bazar center for details.");
+            e.target.reset();
+        }
+
+        function handleQuizStatusCheck(e) {
+            e.preventDefault();
+            document.getElementById('quizStatusResult').classList.remove('hidden');
+        }
+
+        // Student Zone Portal Tabs
+        let activeVerifyTab = 'regAdm';
+        function switchTab(tab) {
+            activeVerifyTab = tab;
+            const regAdmBtn = document.getElementById('tabRegAdm');
+            const certBtn = document.getElementById('tabCert');
+            const markBtn = document.getElementById('tabMark');
+            const admBtn = document.getElementById('tabAdm');
+            
+            const studentZoneContainer = document.getElementById('studentZoneContainer');
+            const verifyLookupWrapper = document.getElementById('verifyLookupWrapper');
+            const label = document.getElementById('verifyInputLabel');
+            const resultBox = document.getElementById('verifyResult');
+
+            resultBox.classList.add('hidden');
+
+            regAdmBtn.className = "px-6 py-3 font-semibold text-sm border-b-2 transition " + (tab === 'regAdm' ? "border-yellow-400 text-yellow-400" : "border-transparent text-gray-400 hover:text-white");
+            certBtn.className = "px-6 py-3 font-semibold text-sm border-b-2 transition " + (tab === 'cert' ? "border-yellow-400 text-yellow-400" : "border-transparent text-gray-400 hover:text-white");
+            markBtn.className = "px-6 py-3 font-semibold text-sm border-b-2 transition " + (tab === 'mark' ? "border-yellow-400 text-yellow-400" : "border-transparent text-gray-400 hover:text-white");
+            admBtn.className = "px-6 py-3 font-semibold text-sm border-b-2 transition " + (tab === 'adm' ? "border-yellow-400 text-yellow-400" : "border-transparent text-gray-400 hover:text-white");
+
+            if (tab === 'regAdm') {
+                studentZoneContainer.classList.remove('hidden');
+                verifyLookupWrapper.classList.add('hidden');
+            } else {
+                studentZoneContainer.classList.add('hidden');
+                verifyLookupWrapper.classList.remove('hidden');
+
+                if (tab === 'cert') {
+                    label.innerText = "Enter Certificate ID (e.g. CTS/2026/1042):";
+                } else if (tab === 'mark') {
+                    label.innerText = "Enter Roll Number / Marksheet ID:";
+                } else {
+                    label.innerText = "Enter Admission Reference Number / Mobile:";
+                }
+            }
+        }
+
+        function handleAdmissionRegistration(e) {
+            e.preventDefault();
+            showSuccessMessage("Admission Registration submitted successfully! Your application reference number is CTS-ADM-2026-5091. Please visit our Daroga Market, Bhitthi Bazar center to complete verification and fee deposit.");
+            e.target.reset();
+        }
+
+        function handleVerification(e) {
+            e.preventDefault();
+            const query = document.getElementById('verifyQuery').value;
+            const resultBox = document.getElementById('verifyResult');
+            const resName = document.getElementById('resName');
+            const resCourse = document.getElementById('resCourse');
+            const resId = document.getElementById('resId');
+
+            resName.innerText = "Rahul Kumar Sharma";
+            resCourse.innerText = activeVerifyTab === 'cert' ? "ADCA (Advanced Diploma)" : activeVerifyTab === 'mark' ? "Semester 2 (Score: 88%)" : "ADCA Regular Batch 2026";
+            resId.innerText = query || "CTS/2026/1042";
+
+            resultBox.classList.remove('hidden');
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('modalContent');
+            
+            if (type === 'student' || type === 'center' || type === 'admin') {
+                content.innerHTML = `
+                    <h3 class="text-xl font-bold text-gray-900 capitalize">${type} Portal Login</h3>
+                    <p class="text-xs text-gray-500">Enter your credentials to access your dashboard.</p>
+                    <form onsubmit="handlePortalLogin(event, '${type}')" class="space-y-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">User ID / Username</label>
+                            <input type="text" required placeholder="Enter ID" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
+                            <input type="password" required placeholder="••••••••" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">
+                            Login to Dashboard
+                        </button>
+                    </form>
+                `;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function openCourseModal(courseName) {
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-900">Enroll for ${courseName}</h3>
+                <p class="text-xs text-gray-500">Fill out your details to apply for admission at CTS Computer, Bhitthi Bazar, Siwan.</p>
+                <form onsubmit="handleEnrollSubmit(event, '${courseName}')" class="space-y-3 pt-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
+                        <input type="text" required placeholder="Your full name" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile Number</label>
+                        <input type="tel" required placeholder="10-digit mobile" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Qualification</label>
+                        <input type="text" required placeholder="e.g. 10th / 12th / Graduate" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                        Submit Enrollment Request
+                    </button>
+                </form>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function openInquiryModal() {
+            openCourseModal('General Inquiry');
+        }
+
+        function closeModalBox() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+        }
+
+        function handleHeroSubmit(e) {
+            e.preventDefault();
+            showSuccessMessage("Thank you! Your inquiry has been submitted successfully. Our center counselor will call you shortly.");
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showSuccessMessage("Message sent successfully! We will get back to you soon.");
+            e.target.reset();
+        }
+
+        function handlePortalLogin(e, type) {
+            e.preventDefault();
+            closeModalBox();
+            showSuccessMessage(`Successfully logged into ${type.toUpperCase()} portal! (Demo Mode)`);
+        }
+
+        function handleEnrollSubmit(e, course) {
+            e.preventDefault();
+            closeModalBox();
+            showSuccessMessage(`Enrollment request for ${course} submitted successfully! Visit our center at Daroga Market, Bhitthi Bazar to complete admission.`);
+        }
+
+        const todoStorageKey = 'cts-homepage-tasks-v1';
+        let todoTasks = loadTodoTasks();
+
+        function loadTodoTasks() {
+            try {
+                const savedTasks = JSON.parse(localStorage.getItem(todoStorageKey) || '[]');
+                if (!Array.isArray(savedTasks)) return [];
+                return savedTasks.filter(task => task && typeof task.id === 'string' && typeof task.title === 'string' && typeof task.completed === 'boolean');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveTodoTasks() {
+            try {
+                localStorage.setItem(todoStorageKey, JSON.stringify(todoTasks));
+                document.getElementById('todoStorageStatus').textContent = '';
+            } catch {
+                document.getElementById('todoStorageStatus').textContent = 'Tasks could not be saved in this browser.';
+            }
+        }
+
+        function renderTodoTasks() {
+            const list = document.getElementById('todoList');
+            const emptyState = document.getElementById('todoEmptyState');
+            const count = document.getElementById('todoCount');
+            list.replaceChildren();
+            emptyState.classList.toggle('hidden', todoTasks.length > 0);
+
+            const remainingTasks = todoTasks.filter(task => !task.completed).length;
+            count.textContent = `${remainingTasks} remaining · ${todoTasks.length} total`;
+
+            todoTasks.forEach(task => {
+                const item = document.createElement('li');
+                item.className = 'flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-3';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = task.completed;
+                checkbox.className = 'h-4 w-4 shrink-0 accent-indigo-600';
+                checkbox.setAttribute('aria-label', `${task.completed ? 'Reopen' : 'Complete'}: ${task.title}`);
+                checkbox.addEventListener('change', () => toggleTodoTask(task.id));
+
+                const title = document.createElement('span');
+                title.className = `min-w-0 flex-1 break-words text-sm ${task.completed ? 'text-gray-400 line-through' : 'text-gray-800'}`;
+                title.textContent = task.title;
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'shrink-0 rounded p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500';
+                removeButton.setAttribute('aria-label', `Delete: ${task.title}`);
+                removeButton.title = 'Delete task';
+                removeButton.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
+                removeButton.addEventListener('click', () => deleteTodoTask(task.id));
+
+                item.append(checkbox, title, removeButton);
+                list.appendChild(item);
+            });
+        }
+
+        function addTodoTask(event) {
+            event.preventDefault();
+            const input = document.getElementById('todoInput');
+            const title = input.value.trim();
+            if (!title) return;
+
+            todoTasks.unshift({
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`,
+                title,
+                completed: false
+            });
+            saveTodoTasks();
+            renderTodoTasks();
+            input.value = '';
+            input.focus();
+        }
+
+        function toggleTodoTask(taskId) {
+            todoTasks = todoTasks.map(task => task.id === taskId ? { ...task, completed: !task.completed } : task);
+            saveTodoTasks();
+            renderTodoTasks();
+        }
+
+        function deleteTodoTask(taskId) {
+            todoTasks = todoTasks.filter(task => task.id !== taskId);
+            saveTodoTasks();
+            renderTodoTasks();
+        }
+
+        const pomodoroDurations = { focus: 25 * 60, shortBreak: 5 * 60, longBreak: 15 * 60 };
+        let pomodoroMode = 'focus';
+        let pomodoroRemaining = pomodoroDurations.focus;
+        let pomodoroDeadline = null;
+        let pomodoroInterval = null;
+        let completedFocusSessions = 0;
+
+        function renderPomodoro() {
+            const minutes = Math.floor(pomodoroRemaining / 60).toString().padStart(2, '0');
+            const seconds = (pomodoroRemaining % 60).toString().padStart(2, '0');
+            const modeLabels = { focus: 'Focus', shortBreak: 'Short break', longBreak: 'Long break' };
+            const totalDuration = pomodoroDurations[pomodoroMode];
+            const progress = ((totalDuration - pomodoroRemaining) / totalDuration) * 100;
+
+            document.getElementById('pomodoroDisplay').textContent = `${minutes}:${seconds}`;
+            document.getElementById('pomodoroMode').textContent = modeLabels[pomodoroMode];
+            document.getElementById('pomodoroSessions').textContent = `Focus sessions: ${completedFocusSessions} / 4`;
+            document.getElementById('pomodoroProgress').style.width = `${progress}%`;
+
+            const startButton = document.getElementById('pomodoroStart');
+            const isRunning = pomodoroDeadline !== null;
+            startButton.innerHTML = isRunning
+                ? '<i class="fa-solid fa-pause mr-2" aria-hidden="true"></i>Pause'
+                : '<i class="fa-solid fa-play mr-2" aria-hidden="true"></i>Start';
+            startButton.setAttribute('aria-label', isRunning ? 'Pause timer' : 'Start timer');
+        }
+
+        function togglePomodoro() {
+            if (pomodoroDeadline !== null) {
+                pomodoroRemaining = Math.max(0, Math.ceil((pomodoroDeadline - Date.now()) / 1000));
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+                pomodoroDeadline = null;
+                document.getElementById('pomodoroStatus').textContent = 'Timer paused.';
+                renderPomodoro();
+                return;
+            }
+
+            pomodoroDeadline = Date.now() + pomodoroRemaining * 1000;
+            document.getElementById('pomodoroStatus').textContent = `${pomodoroMode === 'focus' ? 'Focus' : 'Break'} session in progress.`;
+            pomodoroInterval = setInterval(updatePomodoro, 250);
+            renderPomodoro();
+        }
+
+        function updatePomodoro() {
+            if (pomodoroDeadline === null) return;
+            pomodoroRemaining = Math.max(0, Math.ceil((pomodoroDeadline - Date.now()) / 1000));
+
+            if (pomodoroRemaining === 0) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+                pomodoroDeadline = null;
+
+                if (pomodoroMode === 'focus') {
+                    completedFocusSessions += 1;
+                    pomodoroMode = completedFocusSessions % 4 === 0 ? 'longBreak' : 'shortBreak';
+                    document.getElementById('pomodoroStatus').textContent = `Focus complete. ${pomodoroMode === 'longBreak' ? 'Take a long break.' : 'Take a short break.'}`;
+                } else {
+                    const finishedLongBreak = pomodoroMode === 'longBreak';
+                    pomodoroMode = 'focus';
+                    if (finishedLongBreak) completedFocusSessions = 0;
+                    document.getElementById('pomodoroStatus').textContent = 'Break complete. Ready for another focus session?';
+                }
+
+                pomodoroRemaining = pomodoroDurations[pomodoroMode];
+            }
+
+            renderPomodoro();
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroInterval = null;
+            pomodoroDeadline = null;
+            pomodoroRemaining = pomodoroDurations[pomodoroMode];
+            document.getElementById('pomodoroStatus').textContent = 'Timer reset.';
+            renderPomodoro();
+        }
+
+        renderTodoTasks();
+        renderPomodoro();
+
+        function showSuccessMessage(msg) {
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Success!</h3>
+                    <p class="text-sm text-gray-600">${msg}</p>
+                    <button onclick="closeModalBox()" class="bg-brand-600 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow">OK</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
